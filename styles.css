@@ -86,3 +86,30 @@
  .hero-star{width:54px;top:-17px;left:16%}.hero-ring{width:55px;right:-3%;bottom:14%}
  .speaker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Reliable motion: entrance choreography, ambient movement and scroll reveals */
+.motion-enter{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .motion-enter{opacity:0;transform:translate3d(0,30px,0);transition:opacity .85s cubic-bezier(.2,.75,.25,1),transform 1s cubic-bezier(.2,.75,.25,1);transition-delay:var(--motion-delay,0ms)}
+ .hero.motion-start .motion-enter{opacity:1;transform:translate3d(0,0,0)}
+ .hero-art .hero-img{animation:hero-image-drift 7s ease-in-out 1s infinite alternate}
+ .hero-art .hero-star{animation:star-turn 20s linear infinite}
+ .hero-art .hero-ring{animation:ring-drift 5.5s ease-in-out .5s infinite alternate}
+ .flyer{animation:flyer-drift 6s ease-in-out 1.2s infinite alternate}
+ .logos-track{animation:logo-marquee 34s linear infinite}
+ .logos:hover .logos-track{animation-play-state:paused}
+ .people article:hover img,.why-grid article:hover img,.speaker-grid article:hover img{transform:scale(1.045)}
+ .event-img,.network-grid>img,.intro .wide{transition:transform 1.2s cubic-bezier(.2,.75,.25,1)}
+ .event-img:hover,.network-grid>img:hover,.intro .wide:hover{transform:scale(1.018)}
+ .scroll-reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s cubic-bezier(.2,.75,.25,1),transform .9s cubic-bezier(.2,.75,.25,1);transition-delay:var(--reveal-delay,0ms)}
+ .scroll-reveal.revealed{opacity:1;transform:none}
+}
+@keyframes hero-image-drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-13px,0) scale(1.015)}}
+@keyframes star-turn{to{transform:rotate(360deg)}}
+@keyframes ring-drift{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(0,-12px,0) rotate(12deg)}}
+@keyframes flyer-drift{from{translate:0 0;rotate:3deg}to{translate:0 -10px;rotate:0deg}}
+@keyframes logo-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .motion-enter,.scroll-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .logos-track,.hero-img,.hero-star,.hero-ring,.flyer{animation:none!important}
+}
