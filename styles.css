@@ -170,7 +170,7 @@
  .about-band>img{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.75,.25,1)}
  .about-band:hover>img{transform:scale(1)}
  .people article{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.25,1)}
- .people article.is-visible{opacity:1;transform:none}
+ .people article.is-visible,.people article.revealed{opacity:1;transform:none}
 }
 @keyframes about-line-in{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
 @keyframes about-fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
