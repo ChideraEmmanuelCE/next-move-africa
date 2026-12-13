@@ -20,6 +20,21 @@
     document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeNav();});
   }
 
+  const progress=document.createElement('div');
+  progress.className='motion-progress';
+  progress.setAttribute('aria-hidden','true');
+  progress.innerHTML='<span></span>';
+  document.body.appendChild(progress);
+  const progressBar=progress.firstElementChild;
+  const updateProgress=()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const amount=max>0?window.scrollY/max:0;
+    progressBar.style.transform='scaleX('+Math.max(0,Math.min(1,amount))+')';
+  };
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  window.addEventListener('resize',updateProgress,{passive:true});
+  updateProgress();
+
   // Mark motion as initialized only after the script has successfully attached.
   document.documentElement.classList.add('motion-ready');
   const hero = document.querySelector('.hero');
@@ -44,7 +59,7 @@
   }
 
   // Scroll reveal with a visible fallback: content is never left hidden if IO fails.
-  const revealSelector='.intro .kicker,.intro .two,.intro .wide,.partners .kicker,.event .kicker,.event-grid,.audience .kicker,.audience .split-head,.people article,.why .kicker,.why .split-head,.why-grid article,.speakers .kicker,.speaker-grid article,.network .kicker,.network-grid,.steps article,.sponsor .kicker,.sponsor-grid,.sponsor-foot';
+  const revealSelector='.intro .kicker,.intro .two,.intro .wide,.partners .kicker,.event .kicker,.event-grid,.audience .kicker,.audience .split-head,.people article,.why .kicker,.why .split-head,.why-grid article,.speakers .kicker,.speaker-grid article,.network .kicker,.network-grid,.steps article,.sponsor .kicker,.sponsor-grid,.sponsor-foot,.tags span,.facts>div,.support span';
   const revealItems=[...document.querySelectorAll(revealSelector)];
   revealItems.forEach((el,i)=>{
     el.classList.add('scroll-reveal');
