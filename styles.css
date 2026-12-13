@@ -121,3 +121,56 @@
 @keyframes dot-pulse{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes cta-breathe{0%,100%{box-shadow:0 5px 0 #719d1c,0 0 0 0 #94c62655}50%{box-shadow:0 5px 0 #719d1c,0 0 0 8px transparent}}
 @media(prefers-reduced-motion:reduce){.eyebrow-dot{animation:none}.ui-icon{transition:none}.motion-progress{display:none}}
+
+/* Reference-matched mobile composition */
+.about-original{position:relative;isolation:isolate;overflow:hidden;background:#fff;color:#3b3b3b;padding:112px 5% 0}
+.about-arrow{position:absolute;z-index:-1;top:5%;right:-4%;width:min(62%,640px);fill:#0573da;opacity:.075;pointer-events:none}
+.about-content{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.about-title{max-width:14ch;margin:0 auto;font:clamp(2.2rem,8.8vw,6.5rem)/.95 var(--display);letter-spacing:-.035em;text-transform:uppercase;color:#3b3b3b}
+.about-title>span{display:block}
+.outline-word{color:transparent;-webkit-text-stroke:1.5px #3b3b3b}
+.about-label{margin:58px 0 0;font-size:clamp(1.05rem,4.6vw,1.8rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#999}
+.about-label strong{color:#0573da}
+.about-copy{max-width:850px;margin:36px auto 0;color:#a5a5a5;font-size:clamp(1.1rem,3.6vw,1.8rem);font-weight:500;line-height:1.55}
+.about-copy p+p{margin-top:22px}
+.about-band{position:relative;isolation:isolate;overflow:hidden;margin:58px calc(-5.55%) 0;padding:155px 5% 78px;min-height:440px;text-align:center}
+.about-band>img{position:absolute;z-index:-3;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:center;filter:grayscale(1)}
+.about-band-overlay{position:absolute;z-index:-2;inset:0;background:#0573da;mix-blend-mode:multiply}
+.about-band-content{max-width:980px;margin:auto}
+.about-band h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.about-band ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 24px;margin:26px 0 0;padding:0;list-style:none;color:#fff;font-size:clamp(1.25rem,4.5vw,2.2rem);font-weight:700;line-height:1.2}
+.about-band li+li:before{content:"";display:inline-block;width:8px;height:8px;margin:0 22px 5px 0;border-radius:50%;background:#b8ed43}
+.people{grid-template-columns:1fr;gap:40px}
+.people article{position:relative;overflow:visible}
+.people img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply}
+.people article:nth-child(3n+1) img{background:#28b9d5}
+.people article:nth-child(3n+2) img{background:#0875dc}
+.people article:nth-child(3n) img{background:#a5d92b}
+.people b{display:none}
+.people h3{margin:12px 0 0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#68736d}
+@media(max-width:650px){
+ .about-original{padding:105px 22px 0}
+ .about-title{max-width:14ch;font-size:clamp(2.25rem,9.2vw,3.8rem);line-height:.96}
+ .about-label{margin-top:54px;font-size:clamp(1rem,4.3vw,1.3rem)}
+ .about-copy{margin-top:34px;font-size:clamp(1.05rem,4.2vw,1.25rem);line-height:1.55}
+ .about-copy p+p{margin-top:18px}
+ .about-band{margin:48px -22px 0;padding:150px 22px 65px;min-height:430px}
+ .about-band ul{gap:12px 18px;font-size:1.35rem}
+ .about-band li+li:before{width:6px;height:6px;margin-right:14px}
+ .audience{padding-top:76px;padding-bottom:80px}
+ .people{gap:42px}
+ .people img{aspect-ratio:16/9;height:auto;border-radius:8px}
+ .people h3{font-size:13px;margin-top:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .about-title>span{overflow:hidden;animation:about-line-in .85s cubic-bezier(.16,1,.3,1) both}
+ .about-title>span:nth-child(2){animation-delay:100ms}.about-title>span:nth-child(3){animation-delay:200ms}
+ .about-label,.about-copy p,.about-band-content{animation:about-fade-up .8s cubic-bezier(.2,.75,.25,1) both}
+ .about-label{animation-delay:.25s}.about-copy p:nth-child(1){animation-delay:.35s}.about-copy p:nth-child(2){animation-delay:.45s}
+ .about-band>img{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.75,.25,1)}
+ .about-band:hover>img{transform:scale(1)}
+ .people article{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.25,1)}
+ .people article.is-visible{opacity:1;transform:none}
+}
+@keyframes about-line-in{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+@keyframes about-fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
