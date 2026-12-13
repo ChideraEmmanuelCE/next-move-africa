@@ -113,3 +113,11 @@
  .motion-enter,.scroll-reveal{opacity:1!important;transform:none!important;transition:none!important}
  .logos-track,.hero-img,.hero-star,.hero-ring,.flyer{animation:none!important}
 }
+
+.ui-icon{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-left:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}a:hover .ui-icon{transform:translate(3px,-3px)}
+.eyebrow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 8px 1px 0;animation:dot-pulse 2s ease-out infinite}
+.motion-progress{position:fixed;z-index:100;top:0;left:0;width:100%;height:3px;pointer-events:none}.motion-progress span{display:block;width:100%;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left center}
+@media(prefers-reduced-motion:no-preference){.motion-progress span{transition:transform .08s linear}.tags span{transition:transform .3s ease,background .3s,color .3s}.tags span:hover{transform:translateY(-4px);background:var(--blue);border-color:var(--blue);color:#fff}.support span{transition:padding-left .3s ease,color .3s ease}.support span:hover{padding-left:9px;color:var(--blue)}.facts>div{transition:transform .35s ease}.facts>div:hover{transform:translateY(-5px)}.people article,.why-grid article,.speaker-grid article{transform:translateY(35px) scale(.985)}.people article.is-visible,.why-grid article.is-visible,.speaker-grid article.is-visible{transform:translateY(0) scale(1)}.speaker-grid article:hover h3{color:var(--blue);transition:color .25s}.why-grid article{overflow:hidden}.why-grid article img{transition:transform 1s ease}.why-grid article:hover img{transform:scale(1.055)}.hero-copy .actions .pill{animation:cta-breathe 4s ease-in-out 2s infinite}.pill:active{transform:scale(.97)}}
+@keyframes dot-pulse{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes cta-breathe{0%,100%{box-shadow:0 5px 0 #719d1c,0 0 0 0 #94c62655}50%{box-shadow:0 5px 0 #719d1c,0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.eyebrow-dot{animation:none}.ui-icon{transition:none}.motion-progress{display:none}}
